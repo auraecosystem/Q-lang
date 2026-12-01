@@ -28,8 +28,8 @@ class QProtocol:
         self.instructor = instructor
         self.events: List[ProtocolEvent] = []
 
-    def _emit(self, operation: str, status: str, **payload):
-        event = ProtocolEvent(operation, status, payload)
+    def _emit(self, operation: str, event_status: str, **payload):
+        event = ProtocolEvent(operation, event_status, payload)
         self.events.append(event)
         return event
 
