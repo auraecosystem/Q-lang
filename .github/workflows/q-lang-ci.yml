@@ -17,4 +17,4 @@ jobs:
       - name: Run Q-lang tests
         run: python -m unittest discover -s Tests -v
       - name: Execute example
-        run: python q_cli.py examples/hello.q
+        run: python q_cli.py examples/Hello.q
