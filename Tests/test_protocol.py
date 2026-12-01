@@ -18,6 +18,9 @@ class TestQProtocol(unittest.TestCase):
         self.assertEqual(calls, [("build Web4 agent", "INSTRUCT")])
         self.assertEqual(result["status"], "completed")
         self.assertTrue(result["verification"]["verified"])
+        result_event = protocol.events[-1]
+        self.assertEqual(result_event.status, "completed")
+        self.assertEqual(result_event.payload["status"], "completed")
 
     def test_verify_rejects_failure(self):
         protocol = QProtocol(lambda action, context: {"status": "failed"})
